@@ -1,0 +1,5 @@
+# Build output
+build/
+*.exe
+*.o
+.vscode/
