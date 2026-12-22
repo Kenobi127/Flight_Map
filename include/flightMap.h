@@ -10,6 +10,8 @@
 #include <vector>
 #include <list>
 #include <stack>
+#include <sstream>
+#include <string>
 
 
 class FlightMapClass {
@@ -17,14 +19,8 @@ public:
   // Constructor
   FlightMapClass();
 
-  // Copy constructor
-  FlightMapClass(const FlightMapClass &f);
-
-  // Destructor
-  ~FlightMapClass();
-
-  // Read city data
-  void ReadCities(std::ifstream &myCities);
+  // Read city data (returns false if the file is not in the right format)
+  bool ReadCities(std::ifstream &myCities);
 
   // Build the flight map
   void BuildMap(std::ifstream &myFlights);
@@ -50,19 +46,28 @@ public:
   // Get the next unvisited city
   bool GetNextCity(std::string fromCity, std::string &nextCity);
 
-  // Get city index
+  // Get city index (returns -1 if the city is not in the list)
   int GetCityNumber(std::string cityName) const;
 
   // Get city name
   std::string GetCityName(int cityNumber) const;
 
-  // Find a path between two cities
+  // Print the request and check that both cities can be used
+  bool CheckRequest(std::string originCity, std::string destinationCity) const;
+
+  // Find a path between two cities (depth-first search)
   void FindPath(std::string originCity, std::string destinationCity);
+
+  // Find the cheapest path between two cities (Dijkstra's algorithm)
+  void FindCheapestPath(std::string originCity, std::string destinationCity);
+
+  // Print the flights of a path and the total (the origin is on top of the stack)
+  void PrintPath(std::stack<std::string> path);
 
 private:
   int numCities;              // Number of cities
   std::vector<std::string> cityList;    // List of cities
-  std::list<flightRec> *adjList;   // Adjacency list
+  std::vector<std::list<flightRec>> adjList;   // Adjacency list (one list per city)
   std::vector<bool> visited;       // Visited cities
 };
 

@@ -3,8 +3,11 @@
 
 #include <iomanip>
 
-//the operator < goes by only the destination
+//the operator < goes by destination, and by price when the destination is the same
 bool flightRec::operator < (const flightRec &rhs) const{
+  if(destination == rhs.destination){
+    return price < rhs.price;
+  }
   return destination < rhs.destination; 
 }
 

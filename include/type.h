@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <string>
 
 struct flightRec{
 	std::string origin;
@@ -10,7 +11,7 @@ struct flightRec{
 	std::string destination;
 	int price;
 
-	//this function compares the destinations between two flightRec
+	//this function compares two flightRec by destination, then by price
 	bool operator < (const flightRec &) const;
 	
 	//this function compares two flight records by origin and destination

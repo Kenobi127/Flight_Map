@@ -1,5 +1,6 @@
 # Build output
 build/
+flightMap
 *.exe
 *.o
 .vscode/
